@@ -1,0 +1,695 @@
+<html>
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+<meta name=Generator content="Microsoft Word 15 (filtered)">
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:DengXian;
+	panose-1:2 1 6 0 3 1 1 1 1 1;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:"\@DengXian";
+	panose-1:2 1 6 0 3 1 1 1 1 1;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	font-size:10.0pt;
+	font-family:"Calibri",sans-serif;}
+.MsoChpDefault
+	{font-size:10.0pt;
+	font-family:"Calibri",sans-serif;}
+ /* Page Definitions */
+ @page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:1.0in 1.25in 1.0in 1.25in;}
+div.WordSection1
+	{page:WordSection1;}
+-->
+</style>
+
+</head>
+
+<body lang=EN-US style='word-wrap:break-word'>
+
+<div class=WordSection1>
+
+<p class=MsoNormal>&lt;!DOCTYPE html&gt;</p>
+
+<p class=MsoNormal>&lt;html lang=&quot;en&quot;&gt;</p>
+
+<p class=MsoNormal>&lt;head&gt;</p>
+
+<p class=MsoNormal>  &lt;meta charset=&quot;UTF-8&quot; /&gt;</p>
+
+<p class=MsoNormal>  &lt;meta name=&quot;viewport&quot;
+content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;
+/&gt;</p>
+
+<p class=MsoNormal>  &lt;title&gt;Will you be my Valentine?&lt;/title&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>  &lt;!-- Confetti library --&gt;</p>
+
+<p class=MsoNormal>  &lt;script
+src=&quot;https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js&quot;&gt;&lt;/script&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>  &lt;style&gt;</p>
+
+<p class=MsoNormal>    :root {</p>
+
+<p class=MsoNormal>      --bg1: #ffd6e7;</p>
+
+<p class=MsoNormal>      --bg2: #ffeef6;</p>
+
+<p class=MsoNormal>      --card: #ffffffcc;</p>
+
+<p class=MsoNormal>      --yes: #ff3b7a;</p>
+
+<p class=MsoNormal>      --yesHover: #ff1f68;</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    * { box-sizing: border-box; }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    body {</p>
+
+<p class=MsoNormal>      margin: 0;</p>
+
+<p class=MsoNormal>      min-height: 100svh;</p>
+
+<p class=MsoNormal>      display: grid;</p>
+
+<p class=MsoNormal>      place-items: center;</p>
+
+<p class=MsoNormal>      background: radial-gradient(circle at top, var(--bg2),
+var(--bg1));</p>
+
+<p class=MsoNormal>      font-family: system-ui, sans-serif;</p>
+
+<p class=MsoNormal>      overflow: hidden;</p>
+
+<p class=MsoNormal>      padding: 16px;</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    /* FULL-SCREEN CONFETTI CANVAS */</p>
+
+<p class=MsoNormal>    #confettiCanvas {</p>
+
+<p class=MsoNormal>      position: fixed;</p>
+
+<p class=MsoNormal>      inset: 0;</p>
+
+<p class=MsoNormal>      width: 100vw;</p>
+
+<p class=MsoNormal>      height: 100vh;</p>
+
+<p class=MsoNormal>      pointer-events: none;</p>
+
+<p class=MsoNormal>      z-index: 9999;</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    .card {</p>
+
+<p class=MsoNormal>      width: min(720px, 92vw);</p>
+
+<p class=MsoNormal>      padding: 26px 22px;</p>
+
+<p class=MsoNormal>      background: var(--card);</p>
+
+<p class=MsoNormal>      backdrop-filter: blur(10px);</p>
+
+<p class=MsoNormal>      border-radius: 22px;</p>
+
+<p class=MsoNormal>      text-align: center;</p>
+
+<p class=MsoNormal>      box-shadow: 0 18px 60px rgba(0,0,0,.15);</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    .art {</p>
+
+<p class=MsoNormal>      width: min(260px, 80vw);</p>
+
+<p class=MsoNormal>      margin: 0 auto 10px;</p>
+
+<p class=MsoNormal>      display: block;</p>
+
+<p class=MsoNormal>      filter: drop-shadow(0 10px 14px rgba(0,0,0,.12));</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    h1 {</p>
+
+<p class=MsoNormal>      font-size: clamp(26px, 4vw, 44px);</p>
+
+<p class=MsoNormal>      margin: 12px 0 18px;</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    .button-zone {</p>
+
+<p class=MsoNormal>      position: relative;</p>
+
+<p class=MsoNormal>      width: min(520px, 92%);</p>
+
+<p class=MsoNormal>      height: 150px;</p>
+
+<p class=MsoNormal>      margin: 0 auto;</p>
+
+<p class=MsoNormal>      touch-action: none;</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    button {</p>
+
+<p class=MsoNormal>      position: absolute;</p>
+
+<p class=MsoNormal>      top: 50%;</p>
+
+<p class=MsoNormal>      transform: translateY(-50%);</p>
+
+<p class=MsoNormal>      padding: 16px 24px;</p>
+
+<p class=MsoNormal>      font-size: 18px;</p>
+
+<p class=MsoNormal>      font-weight: 800;</p>
+
+<p class=MsoNormal>      border-radius: 999px;</p>
+
+<p class=MsoNormal>      border: none;</p>
+
+<p class=MsoNormal>      cursor: pointer;</p>
+
+<p class=MsoNormal>      box-shadow: 0 10px 24px rgba(0,0,0,.14);</p>
+
+<p class=MsoNormal>      user-select: none;</p>
+
+<p class=MsoNormal>      -webkit-tap-highlight-color: transparent;</p>
+
+<p class=MsoNormal>      transition: transform .12s ease, background .12s ease;</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    #yesBtn {</p>
+
+<p class=MsoNormal>      left: 18%;</p>
+
+<p class=MsoNormal>      background: var(--yes);</p>
+
+<p class=MsoNormal>      color: #fff;</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>    #yesBtn:hover { background: var(--yesHover); }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    #noBtn {</p>
+
+<p class=MsoNormal>      left: 62%;</p>
+
+<p class=MsoNormal>      background: #e5e7eb;</p>
+
+<p class=MsoNormal>      color: #111827;</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    .hint {</p>
+
+<p class=MsoNormal>      margin-top: 10px;</p>
+
+<p class=MsoNormal>      font-size: 13px;</p>
+
+<p class=MsoNormal>      opacity: .7;</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    .result {</p>
+
+<p class=MsoNormal>      display: none;</p>
+
+<p class=MsoNormal>      margin-top: 18px;</p>
+
+<p class=MsoNormal>      animation: pop .35s ease;</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    .result h2 {</p>
+
+<p class=MsoNormal>      font-size: clamp(30px, 4.5vw, 46px);</p>
+
+<p class=MsoNormal>      margin: 10px 0;</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    .fireworks {</p>
+
+<p class=MsoNormal>      width: min(380px, 90vw);</p>
+
+<p class=MsoNormal>      margin: 0 auto;</p>
+
+<p class=MsoNormal>      display: block;</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    @keyframes pop {</p>
+
+<p class=MsoNormal>      from { transform: scale(.96); opacity: 0; }</p>
+
+<p class=MsoNormal>      to { transform: scale(1); opacity: 1; }</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>  &lt;/style&gt;</p>
+
+<p class=MsoNormal>&lt;/head&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&lt;body&gt;</p>
+
+<p class=MsoNormal>  &lt;canvas
+id=&quot;confettiCanvas&quot;&gt;&lt;/canvas&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>  &lt;main class=&quot;card&quot;&gt;</p>
+
+<p class=MsoNormal>    &lt;!-- ANIMAL WITH HEART --&gt;</p>
+
+<p class=MsoNormal>    &lt;svg class=&quot;art&quot; viewBox=&quot;0 0 320
+240&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;</p>
+
+<p class=MsoNormal>      &lt;defs&gt;</p>
+
+<p class=MsoNormal>        &lt;linearGradient id=&quot;fur&quot;
+x1=&quot;0&quot; x2=&quot;1&quot;&gt;</p>
+
+<p class=MsoNormal>          &lt;stop offset=&quot;0&quot;
+stop-color=&quot;#f7c7a1&quot;/&gt;</p>
+
+<p class=MsoNormal>          &lt;stop offset=&quot;1&quot;
+stop-color=&quot;#f2a97b&quot;/&gt;</p>
+
+<p class=MsoNormal>        &lt;/linearGradient&gt;</p>
+
+<p class=MsoNormal>        &lt;linearGradient id=&quot;heart&quot;
+x1=&quot;0&quot; x2=&quot;1&quot;&gt;</p>
+
+<p class=MsoNormal>          &lt;stop offset=&quot;0&quot;
+stop-color=&quot;#ff4d7d&quot;/&gt;</p>
+
+<p class=MsoNormal>          &lt;stop offset=&quot;1&quot;
+stop-color=&quot;#ff1f68&quot;/&gt;</p>
+
+<p class=MsoNormal>        &lt;/linearGradient&gt;</p>
+
+<p class=MsoNormal>      &lt;/defs&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>      &lt;path d=&quot;M250 50 C250 33 270 25 282 38</p>
+
+<p class=MsoNormal>               C294 25 314 33 314 50</p>
+
+<p class=MsoNormal>               C314 78 282 92 282 106</p>
+
+<p class=MsoNormal>               C282 92 250 78 250 50Z&quot;</p>
+
+<p class=MsoNormal>            fill=&quot;url(#heart)&quot;/&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>      &lt;path d=&quot;M90 120 C90 70 140 40 190 60</p>
+
+<p class=MsoNormal>               C240 40 290 70 290 120</p>
+
+<p class=MsoNormal>               C290 180 240 210 190 210</p>
+
+<p class=MsoNormal>               C140 210 90 180 90 120Z&quot;</p>
+
+<p class=MsoNormal>            fill=&quot;url(#fur)&quot;/&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>      &lt;path d=&quot;M110 92 L95 55 L140 78 Z&quot;
+fill=&quot;#f2a97b&quot;/&gt;</p>
+
+<p class=MsoNormal>      &lt;path d=&quot;M270 92 L285 55 L240 78 Z&quot;
+fill=&quot;#f2a97b&quot;/&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>      &lt;circle cx=&quot;160&quot; cy=&quot;130&quot;
+r=&quot;8&quot;/&gt;</p>
+
+<p class=MsoNormal>      &lt;circle cx=&quot;220&quot; cy=&quot;130&quot;
+r=&quot;8&quot;/&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>      &lt;path d=&quot;M190 144 C186 144 182 148 182 152</p>
+
+<p class=MsoNormal>               C182 160 190 164 190 170</p>
+
+<p class=MsoNormal>               C190 164 198 160 198 152</p>
+
+<p class=MsoNormal>               C198 148 194 144 190 144Z&quot;</p>
+
+<p class=MsoNormal>            fill=&quot;#ff7aa2&quot;/&gt;</p>
+
+<p class=MsoNormal>    &lt;/svg&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    &lt;h1&gt;hafsa will you be my valentine?&lt;/h1&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    &lt;section class=&quot;button-zone&quot;
+id=&quot;zone&quot;&gt;</p>
+
+<p class=MsoNormal>      &lt;button id=&quot;yesBtn&quot;&gt;Yes&lt;/button&gt;</p>
+
+<p class=MsoNormal>      &lt;button id=&quot;noBtn&quot;&gt;No&lt;/button&gt;</p>
+
+<p class=MsoNormal>    &lt;/section&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    &lt;!-- HINT --&gt;</p>
+
+<p class=MsoNormal>    &lt;div class=&quot;hint&quot;
+id=&quot;hint&quot;&gt;“No” seems a bit shy &#128520;&lt;/div&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    &lt;section class=&quot;result&quot;
+id=&quot;result&quot;&gt;</p>
+
+<p class=MsoNormal>      &lt;h2&gt;YAY! &#127881;&lt;/h2&gt;</p>
+
+<p class=MsoNormal>      &lt;img</p>
+
+<p class=MsoNormal>        class=&quot;fireworks&quot;</p>
+
+<p class=MsoNormal>       
+src=&quot;https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif&quot;</p>
+
+<p class=MsoNormal>        alt=&quot;Fireworks&quot;</p>
+
+<p class=MsoNormal>      /&gt;</p>
+
+<p class=MsoNormal>    &lt;/section&gt;</p>
+
+<p class=MsoNormal>  &lt;/main&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>  &lt;script&gt;</p>
+
+<p class=MsoNormal>    const zone = document.getElementById(&quot;zone&quot;);</p>
+
+<p class=MsoNormal>    const yesBtn =
+document.getElementById(&quot;yesBtn&quot;);</p>
+
+<p class=MsoNormal>    const noBtn =
+document.getElementById(&quot;noBtn&quot;);</p>
+
+<p class=MsoNormal>    const result = document.getElementById(&quot;result&quot;);</p>
+
+<p class=MsoNormal>    const hint = document.getElementById(&quot;hint&quot;);</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    /* ---------- CONFETTI ---------- */</p>
+
+<p class=MsoNormal>    const confettiCanvas =
+document.getElementById(&quot;confettiCanvas&quot;);</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    function resizeConfettiCanvas() {</p>
+
+<p class=MsoNormal>      const dpr = Math.max(1, window.devicePixelRatio || 1);</p>
+
+<p class=MsoNormal>      confettiCanvas.width = Math.floor(window.innerWidth *
+dpr);</p>
+
+<p class=MsoNormal>      confettiCanvas.height = Math.floor(window.innerHeight
+* dpr);</p>
+
+<p class=MsoNormal>      confettiCanvas.style.width = &quot;100vw&quot;;</p>
+
+<p class=MsoNormal>      confettiCanvas.style.height = &quot;100vh&quot;;</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    resizeConfettiCanvas();</p>
+
+<p class=MsoNormal>    window.addEventListener(&quot;resize&quot;,
+resizeConfettiCanvas);</p>
+
+<p class=MsoNormal>    window.addEventListener(&quot;orientationchange&quot;,
+() =&gt; setTimeout(resizeConfettiCanvas, 150));</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    const confettiInstance = confetti.create(confettiCanvas,
+{</p>
+
+<p class=MsoNormal>      resize: false,</p>
+
+<p class=MsoNormal>      useWorker: true</p>
+
+<p class=MsoNormal>    });</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    function fullScreenConfetti() {</p>
+
+<p class=MsoNormal>      const end = Date.now() + 1600;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>      (function frame() {</p>
+
+<p class=MsoNormal>        confettiInstance({</p>
+
+<p class=MsoNormal>          particleCount: 12,</p>
+
+<p class=MsoNormal>          spread: 90,</p>
+
+<p class=MsoNormal>          startVelocity: 45,</p>
+
+<p class=MsoNormal>          ticks: 180,</p>
+
+<p class=MsoNormal>          origin: { x: Math.random(), y: Math.random() * 0.3
+}</p>
+
+<p class=MsoNormal>        });</p>
+
+<p class=MsoNormal>        if (Date.now() &lt; end)
+requestAnimationFrame(frame);</p>
+
+<p class=MsoNormal>      })();</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>      setTimeout(() =&gt; {</p>
+
+<p class=MsoNormal>        confettiInstance({</p>
+
+<p class=MsoNormal>          particleCount: 300,</p>
+
+<p class=MsoNormal>          spread: 140,</p>
+
+<p class=MsoNormal>          startVelocity: 60,</p>
+
+<p class=MsoNormal>          ticks: 220,</p>
+
+<p class=MsoNormal>          origin: { x: 0.5, y: 0.55 }</p>
+
+<p class=MsoNormal>        });</p>
+
+<p class=MsoNormal>      }, 300);</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    /* ---------- YES BUTTON GROWS ---------- */</p>
+
+<p class=MsoNormal>    let yesScale = 1;</p>
+
+<p class=MsoNormal>    function growYes() {</p>
+
+<p class=MsoNormal>      yesScale = Math.min(2.2, yesScale + 0.1);</p>
+
+<p class=MsoNormal>      yesBtn.style.transform = `translateY(-50%)
+scale(${yesScale})`;</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    /* ---------- NO BUTTON RUNS AWAY ---------- */</p>
+
+<p class=MsoNormal>    function clamp(n, min, max) {</p>
+
+<p class=MsoNormal>      return Math.max(min, Math.min(max, n));</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    function moveNo(px, py) {</p>
+
+<p class=MsoNormal>      const z = zone.getBoundingClientRect();</p>
+
+<p class=MsoNormal>      const b = noBtn.getBoundingClientRect();</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>      let dx = (b.left + b.width / 2) - px;</p>
+
+<p class=MsoNormal>      let dy = (b.top + b.height / 2) - py;</p>
+
+<p class=MsoNormal>      let mag = Math.hypot(dx, dy) || 1;</p>
+
+<p class=MsoNormal>      dx /= mag;</p>
+
+<p class=MsoNormal>      dy /= mag;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>      let newLeft = (b.left - z.left) + dx * 150;</p>
+
+<p class=MsoNormal>      let newTop  = (b.top - z.top) + dy * 150;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>      newLeft = clamp(newLeft, 0, z.width - b.width);</p>
+
+<p class=MsoNormal>      newTop  = clamp(newTop, 0, z.height - b.height);</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>      noBtn.style.left = newLeft + &quot;px&quot;;</p>
+
+<p class=MsoNormal>      noBtn.style.top = newTop + &quot;px&quot;;</p>
+
+<p class=MsoNormal>      noBtn.style.transform = &quot;none&quot;;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>      growYes();</p>
+
+<p class=MsoNormal>    }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    zone.addEventListener(&quot;pointermove&quot;, e =&gt; {</p>
+
+<p class=MsoNormal>      const b = noBtn.getBoundingClientRect();</p>
+
+<p class=MsoNormal>      const d = Math.hypot(</p>
+
+<p class=MsoNormal>        (b.left + b.width / 2) - e.clientX,</p>
+
+<p class=MsoNormal>        (b.top + b.height / 2) - e.clientY</p>
+
+<p class=MsoNormal>      );</p>
+
+<p class=MsoNormal>      if (d &lt; 140) moveNo(e.clientX, e.clientY);</p>
+
+<p class=MsoNormal>    });</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    noBtn.addEventListener(&quot;click&quot;, e =&gt;
+e.preventDefault());</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    /* ---------- YES CLICK ---------- */</p>
+
+<p class=MsoNormal>    yesBtn.addEventListener(&quot;click&quot;, () =&gt; {</p>
+
+<p class=MsoNormal>      zone.style.display = &quot;none&quot;;</p>
+
+<p class=MsoNormal>      hint.style.display = &quot;none&quot;;     // HIDE THE
+HINT</p>
+
+<p class=MsoNormal>      result.style.display = &quot;block&quot;;</p>
+
+<p class=MsoNormal>      resizeConfettiCanvas();</p>
+
+<p class=MsoNormal>      fullScreenConfetti();</p>
+
+<p class=MsoNormal>    });</p>
+
+<p class=MsoNormal>  &lt;/script&gt;</p>
+
+<p class=MsoNormal>&lt;/body&gt;</p>
+
+<p class=MsoNormal>&lt;/html&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+</div>
+
+</body>
+
+</html>
